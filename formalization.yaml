@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "Sharp minimax error for monotone predictions on finite menus"
+  description: >-
+    For a common score selected from an arbitrary nonempty family, the least
+    attainable total of two directional error tolerances equals the smallest
+    ordered interval conflict. This gives exact symmetric and conservative errors.
+  authors: ["Justin Candler"]
+  license: "CC-BY-4.0"
+  responsible_maintainers: ["Justin Candler"]
+classification:
+  arxiv: ["math.OC"]
+  msc2020: ["90C47", "90C90"]
+sources:
+  - title: "The Limits of Scalar Accreditation in Joint Resource and Transmission Adequacy"
+    authors: ["Justin Candler"]
+    id: "10.5281/zenodo.25310758"
+    type: "paper"
+    location: "Version 0.5, section 3, equation (1) and Theorem 1, page 4"
+    relationship: formalizes
+    license: CC-BY-4.0
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25310779"
+    relationship: adapts
+    note: "The original formal/Fit.lean proof is reproduced with a Lean module header and public visibility. The separate challenge was extracted from its definitions and statements."
+status:
+  scope: >-
+    The fixed-score equivalence and attained optimum for interval predictions.
+    Finite score images are modeled on the menu. No power-flow model, empirical
+    data, other theorem, or numerical example is certified by this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT", "OpenAI GPT-6 in Codex"]
+      framework: "Lean 4.36.0 and Std"
+      tool_setup: "AI-assisted mathematical development and verification. Lean tactics include grind, simp and induction. Codex isolated these declarations and prepared the comparison."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Mac and hosted AI inference"
+      prompting_notes: "Audit published proofs and prepare a first Palomar submission with explicit scope."
+  spend_usd: "not tracked"
+  notes: "Justin Candler directed the research. The paper credits ChatGPT for arguments, writing, examples and verification and Gemini for critique of a summary. No separate human line-by-line review is claimed."
+fidelity:
+  divergences: >-
+    W indexes admissible scores, potentially infinitely many, rather than a
+    specified parametrization by nonnegative additive weights. Instantiating W
+    by the admissible weights recovers the intended score class. The formal
+    predictions live on the menu and are constant on ties. Extension to all
+    real scores, the interpretation of interval endpoints as worst errors, and
+    application to energy systems are explained informally.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Local machine checks and an AI-assisted statement comparison with the paper. The Challenge shares the proof source's statements. No independent human statement certification is claimed."
+alignment:
+  namespace: Fit
+  statements:
+    - source: "Section 3, Theorem 1, fixed weight argument"
+      lean: "Fit.fixed"
+      module: Solution
+      status: proved
+      note: "For each score, regime-specific antitone predictions exist exactly when all ordered endpoint gaps are bounded by a+b."
+    - source: "Section 3, equation (1) and Theorem 1"
+      lean: "Fit.minimax"
+      module: Solution
+      status: proved
+      note: "The minimum d exists and is nonnegative. Feasible symmetric radii start at d/2 and conservative radii at d."
+acknowledgements: "Lean and Std contributors, Comparator and the external checker developers."

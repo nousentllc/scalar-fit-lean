@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the underlying paper when using this formalization."
+title: "Sharp minimax error for monotone predictions on finite menus"
+type: software
+authors:
+  - family-names: Candler
+    given-names: Justin
+    orcid: "https://orcid.org/0009-0000-8579-5495"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "The Limits of Scalar Accreditation in Joint Resource and Transmission Adequacy"
+  authors:
+    - family-names: Candler
+      given-names: Justin
+  year: 2026
+  doi: 10.5281/zenodo.25310758
